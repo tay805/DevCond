@@ -13,10 +13,10 @@ DevCond-ASD grades autism severity (Mild, Moderate, Severe) from phone photograp
 
 ```
 notebooks/
-  01_data_audit_and_khair_reproduction.ipynb   dataset inventory, cleaning, duplicate audit,
-                                               splits, and the reproduction of Khair et al. (2026)
-  02_devcond_asd_method_and_results.ipynb      DevCond-ASD: normalisation, features, training,
-                                               baselines, sheet-level and child-level results
+  dataAudit.ipynb          dataset inventory, cleaning, duplicate audit,
+                           splits, and the reproduction of Khair et al. (2026)
+  devcondAsdMethod.ipynb   DevCond-ASD: normalisation, features, training,
+                           baselines, sheet-level and child-level results
 data/
   day1_audit/
     dataset_master.csv      one row per image: labels, file name, checksum, size, hashes, folds
@@ -42,20 +42,20 @@ Labels are read from the folder hierarchy: diagnosis (ASD, ASD with CD, Non-ASD)
 ## Requirements
 
 - Google Colab with a GPU.
-- Python packages used: `torch`, `transformers` (DINOv2 model `facebook/dinov2-base`), `tensorflow` / `keras` (Khair-style CNN features), `scikit-learn`, `scipy`, `opencv-python`, `Pillow`, `imagehash`, `numpy`, `pandas`, `matplotlib`. All except `imagehash` are preinstalled on Colab; notebook 1 installs `imagehash` itself.
+- Python packages used: `torch`, `transformers` (DINOv2 model `facebook/dinov2-base`), `tensorflow` / `keras` (Khair-style CNN features), `scikit-learn`, `scipy`, `opencv-python`, `Pillow`, `imagehash`, `numpy`, `pandas`, `matplotlib`. All except `imagehash` are preinstalled on Colab; `dataAudit` installs `imagehash` itself.
 
 ## Setup
 
 1. Create a folder on your Google Drive for the project.
-2. Put the extracted Kaggle dataset anywhere inside that folder. Notebook 1 finds it automatically: it looks for a folder that has Non-ASD and ASD subfolders. Alternatively, set `DATA_ROOT` in the first cell.
+2. Put the extracted Kaggle dataset anywhere inside that folder. `dataAudit` finds it automatically: it looks for a folder that has Non-ASD and ASD subfolders. Alternatively, set `DATA_ROOT` in the first cell.
 3. In the first cell of both notebooks, replace `USE_YOUR_PATH` with the folder's path, for example `/content/gdrive/MyDrive/my_project`.
-4. Run notebook 1, then notebook 2, each with **Runtime > Run all**.
+4. Run `dataAudit`, then `devcondAsdMethod`, each with **Runtime > Run all**.
 
-Everything is written under `USE_YOUR_PATH/DevCond_ASD_work/runs/<run id>/`. Notebook 2 reads the most recent run of notebook 1 unless `RUN_ID` is set.
+Everything is written under `USE_YOUR_PATH/DevCond_ASD_work/runs/<run id>/`. `devcondAsdMethod` reads the most recent run of `dataAudit` unless `RUN_ID` is set.
 
 Both notebooks are resumable. Every unit of work (image chunk, feature shard, trained fold) is written atomically and validated when it is loaded. Folders are keyed by a signature of the settings and code that produced them. After a disconnect, choose Runtime > Run all again, and finished work is loaded instead of recomputed. Run the last cell before closing a session so that Google Drive receives every file.
 
-## Notebook 1: data audit and Khair et al. reproduction
+## dataAudit.ipynb: data audit and Khair et al. reproduction
 
 | Cell | What it does |
 |---|---|
@@ -76,7 +76,7 @@ Both notebooks are resumable. Every unit of work (image chunk, feature shard, tr
 
 Outputs: `manifest/manifest.csv` (the inventory, saved here as `data/day1_audit/dataset_master.csv`), the duplicate tables, image cache, embeddings, folds and the Khair results.
 
-## Notebook 2: DevCond-ASD method and results
+## devcondAsdMethod.ipynb: DevCond-ASD method and results
 
 | Cell | Step | What it does |
 |---|---|---|
